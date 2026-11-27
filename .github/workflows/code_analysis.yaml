@@ -7,6 +7,10 @@ on:
         branches:
             - main
 
+concurrency:
+    group: ${{ github.workflow }}-${{ github.ref }}
+    cancel-in-progress: true
+
 jobs:
     code_analysis:
         strategy:
@@ -39,7 +43,7 @@ jobs:
 
                     -
                         name: 'Check Active Classes'
-                        run: vendor/bin/class-leak check bin src --skip-type="\Entropy\Console\Contract\CommandInterface"
+                        run: vendor/bin/class-leak check bin src --skip-type="\\Entropy\\Console\\Contract\\CommandInterface"
 
                     -
                         name: 'Unusued check'
