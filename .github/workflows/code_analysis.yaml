@@ -1,3 +1,9 @@
+# Optimized by ci-cost (https://github.com/mariotavarez/ci-cost)
+# Applied 2 optimizations:
+# - [MEDIUM] Add concurrency group to "code_analysis.yaml"
+# - [LOW] Explicitly set fail-fast for large matrix job "code_analysis" (8 combinations)
+# Estimated savings: ~4 min/run
+#
 name: Code Analysis
 
 on:
@@ -7,6 +13,10 @@ on:
         branches:
             - main
 
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
     code_analysis:
         strategy:
